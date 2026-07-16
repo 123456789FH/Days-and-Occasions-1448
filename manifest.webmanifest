@@ -1,0 +1,25 @@
+{
+  "name": "دليل الأيام والمناسبات التعليمية ١٤٤٨هـ",
+  "short_name": "المناسبات ١٤٤٨",
+  "description": "تطبيق تفاعلي لعرض الأيام والمناسبات ضمن الخطة الدراسية للعام ١٤٤٨هـ.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7fbfd",
+  "theme_color": "#087787",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

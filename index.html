@@ -1,0 +1,1331 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087787">
+  <meta name="description" content="تطبيق تفاعلي للأيام والمناسبات ضمن الخطة الدراسية للعام ١٤٤٨هـ">
+  <meta name="author" content="أ/ فاطمة هزازي">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png">
+  <title>دليل الأيام والمناسبات التعليمية ١٤٤٨هـ</title>
+  <style>
+    :root {
+      --navy: #082b4c;
+      --teal: #087787;
+      --teal-2: #0ca4ad;
+      --green: #79b82a;
+      --lime: #a8d322;
+      --orange: #ef7f16;
+      --gold: #e5b926;
+      --ink: #153047;
+      --muted: #617487;
+      --white: #ffffff;
+      --line: rgba(8, 119, 135, .14);
+      --surface: rgba(255, 255, 255, .88);
+      --shadow: 0 24px 60px rgba(12, 57, 77, .14);
+      --shadow-soft: 0 12px 30px rgba(12, 57, 77, .10);
+      --radius-xl: 32px;
+      --radius-lg: 23px;
+      --radius-md: 17px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 9% 12%, rgba(12,164,173,.18), transparent 28%),
+        radial-gradient(circle at 88% 14%, rgba(168,211,34,.18), transparent 27%),
+        radial-gradient(circle at 84% 86%, rgba(239,127,22,.14), transparent 28%),
+        linear-gradient(145deg, #f4fbfc, #ffffff 45%, #f8fbf6);
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      filter: blur(10px);
+      opacity: .52;
+      pointer-events: none;
+    }
+    body::before {
+      top: -100px;
+      right: -90px;
+      background: radial-gradient(circle, rgba(121,184,42,.38), transparent 65%);
+    }
+    body::after {
+      bottom: -120px;
+      left: -90px;
+      background: radial-gradient(circle, rgba(8,119,135,.34), transparent 65%);
+    }
+
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    img { max-width: 100%; display: block; }
+
+    .app-shell {
+      width: min(1180px, calc(100% - 28px));
+      margin: 22px auto;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(180px, 250px) 1fr;
+      gap: 28px;
+      align-items: center;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(245,252,252,.88));
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -120px -160px auto;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 35%, rgba(168,211,34,.34), transparent 33%),
+        radial-gradient(circle at 58% 58%, rgba(12,164,173,.22), transparent 48%);
+      z-index: -1;
+    }
+
+    .logo-wrap {
+      border-radius: 30px;
+      padding: 14px;
+      background: linear-gradient(145deg, #fff, #eef7f8);
+      box-shadow:
+        16px 16px 34px rgba(14, 59, 77, .12),
+        -12px -12px 30px rgba(255,255,255,.95),
+        inset 0 0 0 1px rgba(8,119,135,.09);
+      transform: perspective(900px) rotateY(4deg);
+    }
+    .logo-wrap img {
+      aspect-ratio: 1;
+      object-fit: contain;
+      border-radius: 22px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      color: #066779;
+      background: rgba(12,164,173,.10);
+      border: 1px solid rgba(12,164,173,.16);
+      font-weight: 800;
+      font-size: .91rem;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(121,184,42,.12);
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.9rem, 4vw, 3.45rem);
+      line-height: 1.35;
+      letter-spacing: -.03em;
+      text-shadow: 0 2px 0 #fff;
+    }
+    .hero p {
+      margin: 13px 0 0;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 1.02rem;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 17px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border-radius: 13px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: .88rem;
+      font-weight: 700;
+      box-shadow: 0 7px 17px rgba(8,75,93,.07);
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: end;
+      margin: 22px 0;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(13px);
+    }
+    .field label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--navy);
+      font-weight: 900;
+    }
+    .select-shell {
+      position: relative;
+    }
+    .select-shell::after {
+      content: "⌄";
+      position: absolute;
+      left: 17px;
+      top: 50%;
+      transform: translateY(-57%);
+      color: var(--teal);
+      font-size: 1.55rem;
+      font-weight: 900;
+      pointer-events: none;
+    }
+    select {
+      width: 100%;
+      appearance: none;
+      min-height: 57px;
+      padding: 0 18px 0 49px;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid rgba(8,119,135,.24);
+      border-radius: 16px;
+      outline: none;
+      font-weight: 800;
+      box-shadow: inset 0 2px 8px rgba(8,75,93,.05);
+      transition: .2s ease;
+    }
+    select:focus {
+      border-color: var(--teal-2);
+      box-shadow: 0 0 0 4px rgba(12,164,173,.13);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 14px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 900;
+      transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--teal), var(--teal-2));
+      box-shadow: 0 11px 22px rgba(8,119,135,.22);
+    }
+    .btn-secondary {
+      color: var(--navy);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 18px rgba(8,75,93,.08);
+    }
+    .btn-install {
+      display: none;
+      color: #fff;
+      background: linear-gradient(135deg, var(--orange), #f2aa1a);
+      box-shadow: 0 11px 22px rgba(239,127,22,.21);
+    }
+
+    .occasion-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(246,251,252,.94));
+      border: 1px solid rgba(255,255,255,.94);
+      box-shadow: var(--shadow);
+    }
+
+    .occasion-top {
+      display: grid;
+      grid-template-columns: 145px 1fr;
+      gap: 23px;
+      align-items: center;
+      padding: 28px;
+      background:
+        linear-gradient(125deg, rgba(8,119,135,.075), transparent 48%),
+        linear-gradient(310deg, rgba(168,211,34,.10), transparent 44%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .occasion-icon {
+      width: 128px;
+      height: 128px;
+      display: grid;
+      place-items: center;
+      border-radius: 34px;
+      font-size: 4.2rem;
+      background: linear-gradient(145deg, #fff, #eaf4f4);
+      box-shadow:
+        17px 17px 33px rgba(8,63,83,.14),
+        -12px -12px 27px #fff,
+        inset 0 0 0 1px rgba(8,119,135,.10);
+      transform: perspective(700px) rotateY(-6deg) rotateX(2deg);
+    }
+
+    .occasion-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .occasion-heading h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.6rem, 3.5vw, 2.7rem);
+      line-height: 1.4;
+    }
+    .type-badge, .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 900;
+    }
+    .type-badge {
+      background: rgba(121,184,42,.14);
+      color: #4d7b14;
+      border: 1px solid rgba(121,184,42,.22);
+    }
+    .status-badge {
+      background: rgba(8,119,135,.10);
+      color: #056879;
+      border: 1px solid rgba(8,119,135,.17);
+    }
+    .occasion-summary {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.9;
+      max-width: 850px;
+    }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 20px 28px 0;
+    }
+    .date-card {
+      min-height: 103px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 16px;
+      border-radius: 19px;
+      background: rgba(255,255,255,.95);
+      border: 1px solid var(--line);
+      box-shadow: 0 9px 24px rgba(8,75,93,.08);
+    }
+    .date-card .mini-icon {
+      flex: 0 0 auto;
+      width: 47px;
+      height: 47px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 1.35rem;
+      background: linear-gradient(145deg, var(--teal), var(--teal-2));
+      box-shadow: 0 9px 17px rgba(8,119,135,.20);
+    }
+    .date-card:nth-child(2) .mini-icon {
+      background: linear-gradient(145deg, #6ea819, var(--lime));
+      box-shadow: 0 9px 17px rgba(121,184,42,.19);
+    }
+    .date-card:nth-child(3) .mini-icon {
+      background: linear-gradient(145deg, #d96a0f, var(--orange));
+      box-shadow: 0 9px 17px rgba(239,127,22,.19);
+    }
+    .date-label {
+      display: block;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .date-value {
+      display: block;
+      color: var(--navy);
+      font-weight: 900;
+      line-height: 1.5;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 20px 28px 28px;
+    }
+    .panel {
+      padding: 21px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.95);
+      border: 1px solid var(--line);
+      box-shadow: 0 11px 27px rgba(8,75,93,.075);
+    }
+    .panel-wide { grid-column: 1 / -1; }
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 1.08rem;
+    }
+    .panel-title span {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: rgba(8,119,135,.10);
+    }
+    .panel p {
+      margin: 0;
+      color: #4c6478;
+      line-height: 1.95;
+    }
+    .clean-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .clean-list li {
+      position: relative;
+      padding-right: 23px;
+      color: #4c6478;
+      line-height: 1.8;
+    }
+    .clean-list li::before {
+      content: "✓";
+      position: absolute;
+      right: 0;
+      top: 1px;
+      color: var(--teal);
+      font-weight: 900;
+    }
+
+    .message-box {
+      position: relative;
+      overflow: hidden;
+      padding: 19px 21px;
+      color: #fff;
+      border-radius: 19px;
+      background: linear-gradient(135deg, var(--navy), #0a5870);
+      box-shadow: 0 13px 28px rgba(8,43,76,.20);
+    }
+    .message-box::after {
+      content: "❞";
+      position: absolute;
+      left: 16px;
+      bottom: -17px;
+      font-size: 5.5rem;
+      opacity: .12;
+    }
+    .message-label {
+      display: block;
+      color: #b9e9ed;
+      font-size: .79rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .message-text {
+      margin: 0;
+      line-height: 1.9;
+      font-weight: 800;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 28px 27px;
+    }
+
+    .timeline-section {
+      margin-top: 22px;
+      padding: 25px;
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,.88);
+      border: 1px solid rgba(255,255,255,.9);
+      box-shadow: var(--shadow-soft);
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 15px;
+      margin-bottom: 17px;
+    }
+    .section-head h3 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 1.35rem;
+    }
+    .section-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: .91rem;
+    }
+    .count-badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: var(--teal);
+      background: rgba(8,119,135,.09);
+      border: 1px solid rgba(8,119,135,.14);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .timeline-item {
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 14px;
+      background: #fff;
+      text-align: right;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .timeline-item:hover, .timeline-item.active {
+      transform: translateY(-3px);
+      border-color: rgba(8,119,135,.38);
+      box-shadow: 0 12px 22px rgba(8,75,93,.10);
+    }
+    .timeline-item.active {
+      background: linear-gradient(145deg, #fff, #eefafb);
+    }
+    .timeline-row {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+    }
+    .timeline-emoji {
+      width: 45px;
+      height: 45px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      font-size: 1.65rem;
+      background: #f2f7f8;
+    }
+    .timeline-title {
+      display: block;
+      color: var(--navy);
+      font-weight: 900;
+      line-height: 1.55;
+      margin-bottom: 3px;
+    }
+    .timeline-date {
+      display: block;
+      color: var(--muted);
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      color: #70561c;
+      background: rgba(229,185,38,.10);
+      border: 1px solid rgba(229,185,38,.22);
+      line-height: 1.8;
+      font-size: .88rem;
+    }
+
+    footer {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 25px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy), #075f72);
+      box-shadow: var(--shadow-soft);
+    }
+    footer img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      border-radius: 17px;
+      background: #fff;
+      padding: 5px;
+    }
+    .footer-name {
+      display: block;
+      font-weight: 900;
+      font-size: 1.08rem;
+      margin-bottom: 5px;
+    }
+    .footer-meetup {
+      display: block;
+      color: #c5edf0;
+      line-height: 1.6;
+      font-size: .91rem;
+    }
+    .footer-year {
+      color: #fff;
+      opacity: .8;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 20;
+      max-width: calc(100% - 30px);
+      transform: translate(-50%, 110px);
+      padding: 12px 18px;
+      border-radius: 14px;
+      color: #fff;
+      background: rgba(8,43,76,.94);
+      box-shadow: 0 16px 35px rgba(8,43,76,.24);
+      font-weight: 800;
+      opacity: 0;
+      transition: .28s ease;
+      text-align: center;
+    }
+    .toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 170px 1fr; }
+      .date-grid { grid-template-columns: 1fr; }
+      .details-grid { grid-template-columns: 1fr; }
+      .panel-wide { grid-column: auto; }
+      .timeline { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 670px) {
+      .app-shell { width: min(100% - 18px, 1180px); margin: 10px auto; }
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        text-align: center;
+      }
+      .logo-wrap {
+        width: min(210px, 68vw);
+        margin: auto;
+        transform: none;
+      }
+      .eyebrow { margin-inline: auto; }
+      .hero-chips { justify-content: center; }
+      .toolbar { grid-template-columns: 1fr; padding: 15px; }
+      .toolbar-actions { display: grid; grid-template-columns: repeat(2, 1fr); }
+      .occasion-top { grid-template-columns: 1fr; text-align: center; padding: 21px; }
+      .occasion-icon { margin: auto; transform: none; width: 112px; height: 112px; font-size: 3.6rem; }
+      .occasion-heading { justify-content: center; }
+      .date-grid { padding: 15px 16px 0; }
+      .details-grid { padding: 15px 16px 20px; }
+      .card-actions { padding: 0 16px 20px; display: grid; grid-template-columns: 1fr 1fr; }
+      .timeline-section { padding: 17px; }
+      .timeline { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 58px 1fr; }
+      footer img { width: 55px; height: 55px; }
+      .footer-year { grid-column: 1 / -1; text-align: center; }
+    }
+
+    @media (max-width: 430px) {
+      .toolbar-actions, .card-actions { grid-template-columns: 1fr; }
+      .date-card { min-height: 92px; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .app-shell { width: 100%; margin: 0; }
+      .hero { box-shadow: none; border: 1px solid #ddd; }
+      .toolbar, .timeline-section, .card-actions, .toast { display: none !important; }
+      .occasion-card { box-shadow: none; border: 1px solid #ddd; margin-top: 16px; }
+      footer { box-shadow: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="شعار ملتقى التعليم التفاعلي">
+      </div>
+      <div>
+        <span class="eyebrow">تطبيق تعليمي تفاعلي</span>
+        <h1>دليل الأيام والمناسبات التعليمية<br>للعام ١٤٤٨هـ</h1>
+        <p>
+          اختاري المناسبة من القائمة المنسدلة لتظهر نبذتها وتاريخها الهجري والميلادي
+          وأهدافها وأفكار مقترحة لتفعيلها، مع إبقاء التاريخ الأصلي لكل مناسبة.
+        </p>
+        <div class="hero-chips">
+          <span class="chip">📅 ١٢ مناسبة</span>
+          <span class="chip">📱 متوافق مع الجوال</span>
+          <span class="chip">🖨️ قابل للطباعة</span>
+          <span class="chip">🔌 يعمل دون إنترنت بعد فتحه</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar" aria-label="اختيار المناسبة">
+      <div class="field">
+        <label for="occasionSelect">اختاري اليوم أو المناسبة</label>
+        <div class="select-shell">
+          <select id="occasionSelect" aria-label="قائمة الأيام والمناسبات"></select>
+        </div>
+      </div>
+      <div class="toolbar-actions">
+        <button class="btn btn-secondary" id="prevBtn" type="button">→ السابقة</button>
+        <button class="btn btn-secondary" id="nextBtn" type="button">التالية ←</button>
+        <button class="btn btn-install" id="installBtn" type="button">⬇ تثبيت التطبيق</button>
+      </div>
+    </section>
+
+    <article class="occasion-card" id="occasionCard" aria-live="polite">
+      <div class="occasion-top">
+        <div class="occasion-icon" id="occasionIcon" aria-hidden="true">🇸🇦</div>
+        <div>
+          <div class="occasion-heading">
+            <h2 id="occasionTitle">اليوم الوطني السعودي</h2>
+            <span class="type-badge" id="occasionType">مناسبة وطنية</span>
+            <span class="status-badge" id="occasionStatus">التاريخ الأصلي</span>
+          </div>
+          <p class="occasion-summary" id="occasionSummary"></p>
+        </div>
+      </div>
+
+      <div class="date-grid">
+        <div class="date-card">
+          <span class="mini-icon">م</span>
+          <div>
+            <span class="date-label">التاريخ الميلادي</span>
+            <strong class="date-value" id="gregorianDate"></strong>
+          </div>
+        </div>
+        <div class="date-card">
+          <span class="mini-icon">هـ</span>
+          <div>
+            <span class="date-label">التاريخ الهجري</span>
+            <strong class="date-value" id="hijriDate"></strong>
+          </div>
+        </div>
+        <div class="date-card">
+          <span class="mini-icon">ي</span>
+          <div>
+            <span class="date-label">اليوم</span>
+            <strong class="date-value" id="weekday"></strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="details-grid">
+        <section class="panel">
+          <h3 class="panel-title"><span>◉</span> نبذة عن المناسبة</h3>
+          <p id="aboutText"></p>
+        </section>
+
+        <section class="panel">
+          <h3 class="panel-title"><span>◎</span> أهداف التفعيل</h3>
+          <ul class="clean-list" id="goalsList"></ul>
+        </section>
+
+        <section class="panel panel-wide">
+          <h3 class="panel-title"><span>✦</span> أفكار مدرسية مقترحة</h3>
+          <ul class="clean-list" id="ideasList"></ul>
+        </section>
+
+        <section class="panel panel-wide">
+          <div class="message-box">
+            <span class="message-label">رسالة المناسبة</span>
+            <p class="message-text" id="messageText"></p>
+          </div>
+        </section>
+      </div>
+
+      <div class="card-actions">
+        <button class="btn btn-primary" id="copyBtn" type="button">📋 نسخ التفاصيل</button>
+        <button class="btn btn-secondary" id="shareBtn" type="button">↗ مشاركة</button>
+        <button class="btn btn-secondary" id="printBtn" type="button">🖨 طباعة</button>
+      </div>
+    </article>
+
+    <section class="timeline-section">
+      <div class="section-head">
+        <div>
+          <h3>المناسبات مرتبة زمنيًا</h3>
+          <p>اضغطي على أي بطاقة للانتقال مباشرةً إلى تفاصيل المناسبة.</p>
+        </div>
+        <span class="count-badge">من سبتمبر ٢٠٢٦م إلى مايو ٢٠٢٧م</span>
+      </div>
+      <div class="timeline" id="timeline"></div>
+      <div class="note">
+        <strong>تنبيه:</strong>
+        تعرض جميع المناسبات بتاريخها الأصلي، حتى إن وافق التاريخ عطلة نهاية الأسبوع.
+        ويمكن للمدرسة تنفيذ التفعيل في أقرب يوم دراسي مناسب مع بقاء التاريخ الأصلي ظاهرًا.
+        المطابقة الهجرية وفق تقويم أم القرى للتخطيط، وتُراعى أي تحديثات رسمية.
+      </div>
+    </section>
+
+    <footer>
+      <img src="logo.png" alt="">
+      <div>
+        <span class="footer-name">أ/ فاطمة هزازي</span>
+        <span class="footer-meetup">ملتقى التعليم التفاعلي (تفاعل) — ملتقى معلمي ومعلمات الرياضيات</span>
+      </div>
+      <span class="footer-year">العام ١٤٤٨هـ</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    const occasions = [
+      {
+        id: "national-day",
+        title: "اليوم الوطني السعودي",
+        icon: "🇸🇦",
+        type: "مناسبة وطنية",
+        iso: "2026-09-23",
+        gregorian: "٢٣ سبتمبر ٢٠٢٦م",
+        hijri: "١٢ ربيع الآخر ١٤٤٨هـ",
+        weekday: "الأربعاء",
+        summary: "مناسبة وطنية تُجسّد وحدة المملكة وعمق الانتماء والاعتزاز بتاريخها ومنجزاتها وطموحاتها المستقبلية.",
+        about: "يُحتفى باليوم الوطني السعودي في الثالث والعشرين من سبتمبر من كل عام؛ استذكارًا لتوحيد المملكة العربية السعودية، وتعزيزًا لقيم الولاء والانتماء والمسؤولية تجاه الوطن.",
+        goals: [
+          "تعزيز الهوية الوطنية والاعتزاز بالوطن.",
+          "ربط الطالبات بتاريخ المملكة ومنجزاتها.",
+          "ترسيخ قيم المواطنة الإيجابية والمسؤولية."
+        ],
+        ideas: [
+          "إعداد خط زمني مبسّط لمراحل توحيد المملكة.",
+          "معرض طلابي بعنوان: وطني بعيوننا.",
+          "مسابقة معرفية عن رموز الوطن ومنجزاته.",
+          "لوحة تعهدات سلوكية تعبّر عن خدمة الوطن."
+        ],
+        message: "وطنٌ نفخر بتاريخه، ونشارك بعلمنا وعملنا في بناء مستقبله."
+      },
+      {
+        id: "teachers-day",
+        title: "اليوم العالمي للمعلم",
+        icon: "👩‍🏫",
+        type: "مناسبة تعليمية عالمية",
+        iso: "2026-10-05",
+        gregorian: "٥ أكتوبر ٢٠٢٦م",
+        hijri: "٢٤ ربيع الآخر ١٤٤٨هـ",
+        weekday: "الاثنين",
+        summary: "يوم للاعتراف برسالة المعلم وأثره في بناء الإنسان وصناعة المعرفة وتقدم المجتمعات.",
+        about: "يُبرز اليوم العالمي للمعلم الدور المحوري للمعلمين والمعلمات في التعليم والتربية، ويعزز التقدير لجهودهم في تمكين المتعلمين وصناعة المستقبل.",
+        goals: [
+          "تقدير مكانة المعلم ورسالته التربوية.",
+          "إبراز أثر المعلم في حياة المتعلمين.",
+          "تعزيز ثقافة الشكر والاحترام داخل المجتمع المدرسي."
+        ],
+        ideas: [
+          "بطاقات شكر رقمية أو ورقية من الطالبات.",
+          "مقطع قصير بعنوان: كلمة صنعت فرقًا.",
+          "عرض ممارسات تعليمية ملهمة داخل المدرسة.",
+          "جدار امتنان يدوّن فيه الجميع أثر معلم أو معلمة."
+        ],
+        message: "المعلم أثرٌ يبقى، وعلمٌ يمتد، ورسالة تبني أجيالًا."
+      },
+      {
+        id: "tolerance-day",
+        title: "اليوم الدولي للتسامح",
+        icon: "🤝",
+        type: "مناسبة عالمية",
+        iso: "2026-11-16",
+        gregorian: "١٦ نوفمبر ٢٠٢٦م",
+        hijri: "٦ جمادى الآخرة ١٤٤٨هـ",
+        weekday: "الاثنين",
+        summary: "مناسبة تعزز الاحترام والحوار وقبول الاختلاف، وتدعم بناء بيئة مدرسية آمنة ومتعاونة.",
+        about: "يركز اليوم الدولي للتسامح على نشر ثقافة الاحترام والإنصاف والحوار الهادئ، ورفض التنمر والتعصب والإقصاء، مع المحافظة على القيم والثوابت.",
+        goals: [
+          "تعزيز الاحترام المتبادل وحسن التعامل.",
+          "تنمية مهارات الحوار والاستماع.",
+          "الحد من التنمر والأحكام المسبقة."
+        ],
+        ideas: [
+          "ميثاق صفي للتسامح والاحترام.",
+          "مواقف تمثيلية قصيرة عن حل الخلاف بالحوار.",
+          "شجرة الكلمات الطيبة داخل المدرسة.",
+          "حملة: نختلف باحترام ونتعاون بمحبة."
+        ],
+        message: "التسامح قوة أخلاقية تحفظ الحقوق وتبني جسور الاحترام."
+      },
+      {
+        id: "children-day",
+        title: "اليوم العالمي للطفل",
+        icon: "🧒",
+        type: "مناسبة عالمية",
+        iso: "2026-11-20",
+        gregorian: "٢٠ نوفمبر ٢٠٢٦م",
+        hijri: "١٠ جمادى الآخرة ١٤٤٨هـ",
+        weekday: "الجمعة",
+        summary: "يوم يسلّط الضوء على رفاه الطفل وحقوقه في الحماية والتعليم والرعاية والنمو الآمن.",
+        about: "يُعنى اليوم العالمي للطفل برفع الوعي باحتياجات الأطفال وحقوقهم ومسؤوليات المجتمع تجاههم، وبأهمية توفير بيئة آمنة داعمة للتعلم والنمو.",
+        goals: [
+          "تعريف الطالبات بحقوق الطفل ومسؤولياته.",
+          "تعزيز الشعور بالأمان والانتماء.",
+          "دعم المشاركة والتعبير الإيجابي."
+        ],
+        ideas: [
+          "بطاقة: حقي ومسؤوليتي.",
+          "ركن فني يعبّر فيه الأطفال عن المدرسة الآمنة.",
+          "قراءة قصة تربوية ومناقشة رسالتها.",
+          "صندوق آمن للمقترحات والاحتياجات الطلابية."
+        ],
+        message: "كل طفل يستحق أن يتعلم ويُحترم وينمو في بيئة آمنة ومحفزة."
+      },
+      {
+        id: "disability-day",
+        title: "اليوم الدولي للأشخاص ذوي الإعاقة",
+        icon: "♿",
+        type: "مناسبة عالمية",
+        iso: "2026-12-03",
+        gregorian: "٣ ديسمبر ٢٠٢٦م",
+        hijri: "٢٣ جمادى الآخرة ١٤٤٨هـ",
+        weekday: "الخميس",
+        summary: "مناسبة لتعزيز الدمج وتكافؤ الفرص وإزالة العوائق، وإبراز قدرات الأشخاص ذوي الإعاقة وإسهاماتهم.",
+        about: "يدعو هذا اليوم إلى بناء بيئات أكثر شمولًا وإتاحة، واحترام الكرامة الإنسانية، وتيسير المشاركة الكاملة للأشخاص ذوي الإعاقة في التعليم والمجتمع.",
+        goals: [
+          "نشر الوعي بمفهوم الدمج والإتاحة.",
+          "تعزيز احترام القدرات والفروق الفردية.",
+          "تنمية التعاطف المسؤول دون شفقة أو تنميط."
+        ],
+        ideas: [
+          "تقييم سهولة الوصول في مرافق المدرسة.",
+          "تعلم عبارات بسيطة بلغة الإشارة.",
+          "تصميم وسيلة تعليمية تراعي سهولة الاستخدام.",
+          "استضافة قصة نجاح ملهمة حضورياً أو رقمياً."
+        ],
+        message: "الاختلاف لا يحدّ القدرة، والبيئة الداعمة تفتح أبواب المشاركة والإنجاز."
+      },
+      {
+        id: "arabic-day",
+        title: "اليوم العالمي للغة العربية",
+        icon: "ض",
+        type: "مناسبة ثقافية عالمية",
+        iso: "2026-12-18",
+        gregorian: "١٨ ديسمبر ٢٠٢٦م",
+        hijri: "٩ رجب ١٤٤٨هـ",
+        weekday: "الجمعة",
+        summary: "احتفاء بلغة القرآن الكريم، وبثرائها وجمالها ودورها الحضاري والعلمي والثقافي.",
+        about: "يحتفي اليوم العالمي للغة العربية بمكانة العربية بوصفها لغة عالمية غنية بالمعرفة والأدب والفكر، ويشجع على استخدامها استخدامًا سليمًا وجميلًا.",
+        goals: [
+          "تعزيز الاعتزاز باللغة العربية.",
+          "تنمية مهارات القراءة والكتابة والتعبير.",
+          "إبراز جمال العربية وثراء مفرداتها."
+        ],
+        ideas: [
+          "مسابقة أجمل قراءة أو إلقاء.",
+          "ركن الخط العربي والكلمات الجميلة.",
+          "تحدي تصحيح الأخطاء اللغوية الشائعة.",
+          "معرض مصغّر لأعلام اللغة والأدب."
+        ],
+        message: "لغتنا هويتنا، وبها نقرأ تراثنا ونكتب مستقبلنا."
+      },
+      {
+        id: "education-day",
+        title: "اليوم الدولي للتعليم",
+        icon: "🎓",
+        type: "مناسبة تعليمية عالمية",
+        iso: "2027-01-24",
+        gregorian: "٢٤ يناير ٢٠٢٧م",
+        hijri: "١٦ شعبان ١٤٤٨هـ",
+        weekday: "الأحد",
+        summary: "يؤكد دور التعليم في بناء الإنسان وتحقيق التنمية والسلام وتوسيع فرص التعلم مدى الحياة.",
+        about: "يركز اليوم الدولي للتعليم على أهمية التعليم الجيد والمنصف، وعلى أثره في تمكين الأفراد وتقدم المجتمعات وتحقيق التنمية المستدامة.",
+        goals: [
+          "تعزيز قيمة التعلم المستمر.",
+          "تحفيز الطالبات على تحديد أهدافهن التعليمية.",
+          "إبراز دور المعرفة في تنمية المجتمع."
+        ],
+        ideas: [
+          "لوحة أهدافي التعليمية لهذا العام.",
+          "معرض ابتكارات وأدوات تعلم رقمية.",
+          "حوار طلابي: كيف أتخيل مدرسة المستقبل؟",
+          "مشاركة قصة تعلم غيّرت حياة شخص."
+        ],
+        message: "بالتعليم تتسع الفرص، وتنمو القدرات، ويُصنع المستقبل."
+      },
+      {
+        id: "founding-day",
+        title: "يوم التأسيس السعودي",
+        icon: "🏛️",
+        type: "مناسبة وطنية",
+        iso: "2027-02-22",
+        gregorian: "٢٢ فبراير ٢٠٢٧م",
+        hijri: "١٥ رمضان ١٤٤٨هـ",
+        weekday: "الاثنين",
+        summary: "مناسبة وطنية للاعتزاز بالجذور الراسخة للدولة السعودية وعمقها التاريخي والثقافي.",
+        about: "يستذكر يوم التأسيس بداية الدولة السعودية الأولى وجذورها التاريخية، ويعزز الوعي بالموروث الوطني ومسيرة البناء والاستقرار عبر القرون.",
+        goals: [
+          "تعميق الوعي بالتاريخ الوطني.",
+          "التعريف بالموروث الثقافي لمناطق المملكة.",
+          "تعزيز الاعتزاز بالجذور والهوية."
+        ],
+        ideas: [
+          "خط زمني مبسّط لتاريخ الدولة السعودية.",
+          "ركن للتراث والأزياء والحرف التقليدية.",
+          "مسابقة معلومات تاريخية موثوقة.",
+          "تصميم بطاقات رقمية عن رموز الموروث الوطني."
+        ],
+        message: "جذورٌ راسخة، وتاريخٌ عريق، ومستقبلٌ نصنعه بثقة."
+      },
+      {
+        id: "flag-day",
+        title: "يوم العلم السعودي",
+        icon: "🚩",
+        type: "مناسبة وطنية",
+        iso: "2027-03-11",
+        gregorian: "١١ مارس ٢٠٢٧م",
+        hijri: "٣ شوال ١٤٤٨هـ",
+        weekday: "الخميس",
+        summary: "يوم للاعتزاز بالعلم السعودي وما يحمله من دلالات التوحيد والعدل والقوة والنماء.",
+        about: "يُبرز يوم العلم مكانة الراية الوطنية ورمزيتها التاريخية، ويعزز المعرفة بخصائص العلم السعودي وآداب التعامل معه واحترامه.",
+        goals: [
+          "تعزيز احترام العلم والرموز الوطنية.",
+          "التعريف بتاريخ العلم ودلالاته.",
+          "ترسيخ الاعتزاز بالهوية الوطنية."
+        ],
+        ideas: [
+          "عرض معرفي عن تطور العلم السعودي.",
+          "بطاقات توضح دلالات عناصر العلم.",
+          "مسابقة قواعد وآداب التعامل مع العلم.",
+          "لوحة فنية وطنية جماعية."
+        ],
+        message: "رايتنا رمز توحيدٍ وعزّ، وتبقى عالية بقيم أبنائها وعملهم."
+      },
+      {
+        id: "sgi-day",
+        title: "يوم مبادرة السعودية الخضراء",
+        icon: "🌱",
+        type: "مناسبة وطنية بيئية",
+        iso: "2027-03-27",
+        gregorian: "٢٧ مارس ٢٠٢٧م",
+        hijri: "١٩ شوال ١٤٤٨هـ",
+        weekday: "السبت",
+        summary: "يوم للتوعية بالعمل البيئي والاستدامة، وتحفيز المشاركة المجتمعية في بناء مستقبل أكثر خضرة.",
+        about: "يركز يوم مبادرة السعودية الخضراء على رفع الوعي بالاستدامة وحماية البيئة وخفض الانبعاثات والتشجير، وتشجيع السلوكيات اليومية ذات الأثر الإيجابي.",
+        goals: [
+          "تنمية الوعي البيئي والمسؤولية الفردية.",
+          "تعزيز ممارسات الاستدامة داخل المدرسة.",
+          "تحويل المعرفة البيئية إلى سلوك يومي."
+        ],
+        ideas: [
+          "مبادرة تشجير أو رعاية نباتات المدرسة.",
+          "تحدي تقليل النفايات وفرزها.",
+          "حملة ترشيد الماء والطاقة.",
+          "بطاقات تعهدات خضراء قابلة للقياس."
+        ],
+        message: "خطواتنا الصغيرة اليوم تصنع بيئة أجمل للأجيال القادمة."
+      },
+      {
+        id: "health-day",
+        title: "يوم الصحة العالمي",
+        icon: "❤️‍🩹",
+        type: "مناسبة صحية عالمية",
+        iso: "2027-04-07",
+        gregorian: "٧ أبريل ٢٠٢٧م",
+        hijri: "٣٠ شوال ١٤٤٨هـ",
+        weekday: "الأربعاء",
+        summary: "مناسبة عالمية لنشر الوعي بالصحة والوقاية، وتشجيع العادات التي تدعم جودة الحياة.",
+        about: "يتيح يوم الصحة العالمي فرصة لتعزيز المعرفة الصحية والوقائية، وتشجيع الغذاء المتوازن والنشاط البدني والنوم الجيد والصحة النفسية وطلب المساعدة عند الحاجة.",
+        goals: [
+          "رفع الوعي بالعادات الصحية اليومية.",
+          "تعزيز الوقاية والمسؤولية عن الصحة.",
+          "ربط الصحة الجسدية والنفسية بالتعلم الجيد."
+        ],
+        ideas: [
+          "تحدي الحركة والنشاط خلال اليوم الدراسي.",
+          "ركن الوجبة المتوازنة وقراءة الملصقات الغذائية.",
+          "توعية مبسطة بالنوم الصحي والعناية النفسية.",
+          "محطة قياس معلومات صحية بأسئلة تفاعلية."
+        ],
+        message: "صحتنا أمانة، والعادات الصغيرة المتوازنة تصنع فرقًا كبيرًا."
+      },
+      {
+        id: "families-day",
+        title: "اليوم الدولي للأسر",
+        icon: "👨‍👩‍👧‍👦",
+        type: "مناسبة اجتماعية عالمية",
+        iso: "2027-05-15",
+        gregorian: "١٥ مايو ٢٠٢٧م",
+        hijri: "٩ ذو الحجة ١٤٤٨هـ",
+        weekday: "السبت",
+        summary: "يبرز دور الأسرة في التربية والدعم والاستقرار، وأهمية الشراكة بينها وبين المدرسة.",
+        about: "يسلط اليوم الدولي للأسر الضوء على مكانة الأسرة في التنشئة والرعاية وبناء القيم، وعلى أهمية التواصل الإيجابي والشراكة الفاعلة بين الأسرة والمدرسة.",
+        goals: [
+          "تعزيز قيمة الأسرة والامتنان لدورها.",
+          "دعم التواصل الإيجابي داخل الأسرة.",
+          "تقوية الشراكة بين الأسرة والمدرسة."
+        ],
+        ideas: [
+          "رسالة امتنان يكتبها الطالب لأسرتـه.",
+          "نشاط قراءة أسرية مشتركة.",
+          "بطاقة أفكار لوقت عائلي نوعي.",
+          "مشاركة أسرية رقمية في إنجاز أو موهبة."
+        ],
+        message: "الأسرة حضن القيم الأول، وشريك أساسي في نمو الأبناء ونجاحهم."
+      }
+    ];
+
+    const select = document.getElementById("occasionSelect");
+    const timeline = document.getElementById("timeline");
+    const toast = document.getElementById("toast");
+    let currentIndex = 0;
+    let deferredPrompt = null;
+
+    const fields = {
+      icon: document.getElementById("occasionIcon"),
+      title: document.getElementById("occasionTitle"),
+      type: document.getElementById("occasionType"),
+      status: document.getElementById("occasionStatus"),
+      summary: document.getElementById("occasionSummary"),
+      gregorian: document.getElementById("gregorianDate"),
+      hijri: document.getElementById("hijriDate"),
+      weekday: document.getElementById("weekday"),
+      about: document.getElementById("aboutText"),
+      goals: document.getElementById("goalsList"),
+      ideas: document.getElementById("ideasList"),
+      message: document.getElementById("messageText")
+    };
+
+    function toArabicDigits(value) {
+      return String(value).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function dateStatus(iso) {
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const target = new Date(iso + "T00:00:00");
+      const diff = Math.round((target - today) / 86400000);
+      if (diff > 1) return `متبقٍ ${toArabicDigits(diff)} يومًا`;
+      if (diff === 1) return "غدًا";
+      if (diff === 0) return "اليوم";
+      return "التاريخ الأصلي";
+    }
+
+    function populateSelect() {
+      occasions.forEach((item, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent = `${item.gregorian} — ${item.title}`;
+        select.appendChild(option);
+      });
+    }
+
+    function buildTimeline() {
+      timeline.innerHTML = "";
+      occasions.forEach((item, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "timeline-item";
+        button.dataset.index = index;
+        button.setAttribute("aria-label", `عرض ${item.title}`);
+        button.innerHTML = `
+          <span class="timeline-row">
+            <span class="timeline-emoji" aria-hidden="true">${item.icon}</span>
+            <span>
+              <span class="timeline-title">${item.title}</span>
+              <span class="timeline-date">${item.gregorian}<br>${item.hijri}</span>
+            </span>
+          </span>`;
+        button.addEventListener("click", () => {
+          render(index, true);
+          document.getElementById("occasionCard").scrollIntoView({behavior: "smooth", block: "start"});
+        });
+        timeline.appendChild(button);
+      });
+    }
+
+    function renderList(element, items) {
+      element.innerHTML = "";
+      items.forEach(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        element.appendChild(li);
+      });
+    }
+
+    function render(index, persist = true) {
+      currentIndex = (index + occasions.length) % occasions.length;
+      const item = occasions[currentIndex];
+      select.value = currentIndex;
+
+      fields.icon.textContent = item.icon;
+      fields.title.textContent = item.title;
+      fields.type.textContent = item.type;
+      fields.status.textContent = dateStatus(item.iso);
+      fields.summary.textContent = item.summary;
+      fields.gregorian.textContent = item.gregorian;
+      fields.hijri.textContent = item.hijri;
+      fields.weekday.textContent = item.weekday;
+      fields.about.textContent = item.about;
+      renderList(fields.goals, item.goals);
+      renderList(fields.ideas, item.ideas);
+      fields.message.textContent = item.message;
+
+      document.querySelectorAll(".timeline-item").forEach((el, i) => {
+        el.classList.toggle("active", i === currentIndex);
+      });
+
+      if (persist) localStorage.setItem("occasionIndex1448", String(currentIndex));
+      document.title = `${item.title} | المناسبات ١٤٤٨هـ`;
+    }
+
+    function findInitialIndex() {
+      const saved = Number(localStorage.getItem("occasionIndex1448"));
+      if (Number.isInteger(saved) && saved >= 0 && saved < occasions.length) return saved;
+      const today = new Date();
+      today.setHours(0,0,0,0);
+      const next = occasions.findIndex(item => new Date(item.iso + "T00:00:00") >= today);
+      return next === -1 ? occasions.length - 1 : next;
+    }
+
+    function detailsText(item) {
+      const goals = item.goals.map(x => `• ${x}`).join("\n");
+      const ideas = item.ideas.map(x => `• ${x}`).join("\n");
+      return `${item.title}
+${item.weekday} — ${item.gregorian}
+الموافق: ${item.hijri}
+
+نبذة:
+${item.about}
+
+أهداف التفعيل:
+${goals}
+
+أفكار مقترحة:
+${ideas}
+
+رسالة المناسبة:
+${item.message}
+
+إعداد: أ/ فاطمة هزازي
+ملتقى التعليم التفاعلي (تفاعل)`;
+    }
+
+    select.addEventListener("change", e => render(Number(e.target.value)));
+    document.getElementById("prevBtn").addEventListener("click", () => render(currentIndex - 1));
+    document.getElementById("nextBtn").addEventListener("click", () => render(currentIndex + 1));
+    document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const text = detailsText(occasions[currentIndex]);
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("تم نسخ تفاصيل المناسبة بنجاح");
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        showToast("تم نسخ تفاصيل المناسبة");
+      }
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const item = occasions[currentIndex];
+      const shareData = {
+        title: item.title,
+        text: detailsText(item),
+        url: location.href
+      };
+      if (navigator.share) {
+        try { await navigator.share(shareData); } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(detailsText(item));
+          showToast("المشاركة غير مدعومة هنا؛ تم نسخ التفاصيل بدلًا منها");
+        } catch {
+          showToast("يمكنك استخدام زر نسخ التفاصيل");
+        }
+      }
+    });
+
+    window.addEventListener("beforeinstallprompt", e => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installBtn").style.display = "inline-flex";
+    });
+
+    document.getElementById("installBtn").addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("installBtn").style.display = "none";
+    });
+
+    populateSelect();
+    buildTimeline();
+    render(findInitialIndex(), false);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
